@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Accept Staff Invitation — LSM</title>
   <style>
     :root {
       --bg: #f8f9fa;
       --surface: #ffffff;
-      --primary: #1976D2;
-      --primary-dark: #1565C0;
+      --primary: #812D46;
+      --primary-dark: #6a2439;
       --on-primary: #ffffff;
       --text: #1a1a1a;
       --text-secondary: #555555;
@@ -25,8 +26,8 @@
       :root:not([data-theme="light"]) {
         --bg: #121212;
         --surface: #1e1e1e;
-        --primary: #42a5f5;
-        --primary-dark: #1e88e5;
+        --primary: #AA4562;
+        --primary-dark: #8f3a53;
         --text: #f0f0f0;
         --text-secondary: #aaaaaa;
         --border: #333333;
@@ -42,8 +43,8 @@
     :root[data-theme="dark"] {
       --bg: #121212;
       --surface: #1e1e1e;
-      --primary: #42a5f5;
-      --primary-dark: #1e88e5;
+      --primary: #AA4562;
+      --primary-dark: #8f3a53;
       --text: #f0f0f0;
       --text-secondary: #aaaaaa;
       --border: #333333;
@@ -88,6 +89,7 @@
     }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
     .subtitle { font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.5; }
+
     .notice {
       border-radius: 10px;
       padding: 14px 16px;
@@ -98,7 +100,11 @@
     }
     .notice.warning { background: var(--warning-bg); color: var(--warning-text); }
     .notice.info    { background: var(--success-bg); color: var(--success-text); }
-    .steps { text-align: left; margin-bottom: 24px; }
+
+    .steps {
+      text-align: left;
+      margin-bottom: 24px;
+    }
     .steps h2 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text-secondary); letter-spacing: 0.5px; text-transform: uppercase; }
     .step { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .step:last-child { border-bottom: none; }
@@ -110,6 +116,7 @@
       flex-shrink: 0; margin-top: 1px;
     }
     .step-text { font-size: 14px; line-height: 1.4; color: var(--text); }
+
     .store-badge {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -120,6 +127,7 @@
       margin-bottom: 20px;
       word-break: break-all;
     }
+
     .btn-primary {
       display: inline-block;
       background: var(--primary);
@@ -135,7 +143,13 @@
       margin-bottom: 10px;
     }
     .btn-primary:hover { background: var(--primary-dark); }
-    .footer { font-size: 12px; color: var(--text-secondary); margin-top: 20px; line-height: 1.5; }
+
+    .footer {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 20px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -145,60 +159,71 @@
     <p class="subtitle">You have been invited to join a store on LSM — Liquor Stock Manager.</p>
 
     <div class="notice warning" id="no-token-msg" hidden>
-      ⚠️ This link appears to be incomplete or expired. Please ask the store owner to send you a new invitation.
+      This link is incomplete. Open the invitation message again, or ask the person who invited you to send a new one.
     </div>
 
     <div id="main-content">
+      <div class="notice warning" id="not-installed-msg" hidden>
+        LSM did not open. Install it from the Play Store, then open your invitation message again.
+      </div>
+
       <div class="notice info">
-        📱 To accept this invitation, open it on your Android device with the LSM app installed.
+        To accept, open this on your Android phone with the LSM app.
       </div>
 
       <div class="steps">
         <h2>How to Accept</h2>
         <div class="step">
           <div class="step-num">1</div>
-          <div class="step-text">Install <strong>LSM — Liquor Stock Manager</strong> from the Play Store on your Android phone.</div>
+          <div class="step-text">Install <strong>LSM — Liquor Stock Manager</strong> on your Android phone.</div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div class="step-text">Open the WhatsApp message that contains this invitation link on your phone.</div>
+          <div class="step-text">Open the invitation link on that phone. LSM opens.</div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div class="step-text">Tap the link — LSM will open and walk you through setting up your account.</div>
+          <div class="step-text">Sign in with the email address that was invited, then tap Accept. New email invitations: use "Forgot Password" once to set your password.</div>
         </div>
       </div>
 
-      <div class="store-badge" id="token-info"></div>
-
       <a id="deep-link-btn" class="btn-primary" href="#">Open in LSM App</a>
+      <a id="store-btn" class="btn-primary" rel="noreferrer"
+         href="https://play.google.com/store/apps/details?id=com.CraftX.LiquorStockManager">Get LSM on Play Store</a>
     </div>
 
     <div class="footer">
-      Invitation links expire after 48 hours.<br>
-      If you have already accepted or the link is expired, contact the store owner.
+      Invitation links expire after 48 hours and work only for the invited account.<br>
+      If yours has expired or was withdrawn, ask for a new one.
     </div>
   </div>
 
   <script>
     (function () {
-      var params  = new URLSearchParams(window.location.search);
-      var token   = params.get('token');
-      var noTokenMsg   = document.getElementById('no-token-msg');
-      var mainContent  = document.getElementById('main-content');
-      var tokenInfo    = document.getElementById('token-info');
-      var deepLinkBtn  = document.getElementById('deep-link-btn');
+      // WhatsApp links carry the token after "#"; e-mail links carry it after "?" (the sign-in service uses "#").
+      var fromHash  = new URLSearchParams(window.location.hash.slice(1));
+      var fromQuery = new URLSearchParams(window.location.search);
+      var token     = fromHash.get('token') || fromQuery.get('token');
+      var missing   = fromHash.get('app') === 'missing';
 
-      if (!token || token.length < 8) {
-        noTokenMsg.hidden  = false;
-        mainContent.hidden = true;
+      // keep neither the invitation token nor any sign-in tokens in the address bar or history
+      history.replaceState(null, '', window.location.pathname);
+
+      if (!token || !/^[0-9a-f]{64}$/.test(token)) {
+        document.getElementById('no-token-msg').hidden = false;
+        document.getElementById('main-content').hidden = true;
         return;
       }
+      if (missing) {
+        document.getElementById('not-installed-msg').hidden = false;
+      }
 
-      tokenInfo.textContent = 'Invitation reference: …' + token.slice(-8);
-
-      var deepLink = 'https://vamsi4783.github.io/LSM_Staff_Invitation/accept-invite?token=' + encodeURIComponent(token);
-      deepLinkBtn.href = deepLink;
+      var page = 'vamsi4783.github.io/LSM_Staff_Invitation/accept-invite';
+      // Chrome on Android opens LSM when it is installed, and otherwise comes back here saying so.
+      document.getElementById('deep-link-btn').href = 'intent://' + page + '?token=' + token
+        + '#Intent;scheme=https;package=com.CraftX.LiquorStockManager'
+        + ';S.browser_fallback_url=' + encodeURIComponent('https://' + page + '#token=' + token + '&app=missing')
+        + ';end';
     })();
   </script>
 </body>
